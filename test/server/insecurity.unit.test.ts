@@ -85,6 +85,10 @@ void describe('insecurity', () => {
       assert.equal(security.discountFromCoupon(security.generateCoupon(99).split('_')[0]), undefined)
       assert.equal(security.discountFromCoupon(security.generateCoupon(99).split('_')[0] + '_' + security.generateCoupon(10).split('_')[1]), undefined)
     })
+
+    void it('returns undefined for coupon code with multibyte signature of expected string length', () => {
+      assert.equal(security.discountFromCoupon(security.generateCoupon(99).split('_')[0] + '_' + 'é'.repeat(64)), undefined)
+    })
   })
 
   void describe('authenticatedUsers', () => {

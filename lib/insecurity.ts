@@ -126,7 +126,9 @@ export const discountFromCoupon = (coupon?: string) => {
   const decoded = z85.decode(encoded)
   if (decoded && (hasValidFormat(decoded.toString()) != null)) {
     const expectedSignature = couponSignature(decoded.toString())
-    if (signature.length !== expectedSignature.length || !crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature))) {
+    const signatureBuffer = Buffer.from(signature)
+    const expectedSignatureBuffer = Buffer.from(expectedSignature)
+    if (signatureBuffer.length !== expectedSignatureBuffer.length || !crypto.timingSafeEqual(signatureBuffer, expectedSignatureBuffer)) {
       return undefined
     }
     const parts = decoded.toString().split('-')
